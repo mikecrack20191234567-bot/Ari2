@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Playlist Jujutsu Kaisen - Feliz Cumple Ari</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+
+<style>
+/* -------------------------- */
+/*   ESTILOS GENERALES        */
+/* -------------------------- */
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ font-family:"Poppins",sans-serif;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ position:relative;
+}
+
+/* ------------------------------------------------ */
+/*     FONDO ANIMADO DE ENERGÍA MALDITA (PURE CSS)  */
+/* ------------------------------------------------ */
+
+.cursed-bg{
+ position:fixed;
+ inset:0;
+ background:#000;
+ z-index:-5;
+ overflow:hidden;
+}
+
+/* capa 1: ondas giratorias */
+.cursed-ring{
+ position:absolute;
+ width:200%;
+ height:200%;
+ top:-50%;
+ left:-50%;
+ background:conic-gradient(
+   from 0deg,
+   rgba(0,100,255,0.08),
+   rgba(255,0,144,0.08),
+   rgba(60,0,255,0.08),
+   rgba(255,60,0,0.08),
+   rgba(0,100,255,0.08)
+ );
+ animation:spin 16s linear infinite;
+ filter:blur(90px);
+}
+
+/* capa 2: energía pulsante */
+.cursed-pulse{
+ position:absolute;
+ inset:0;
+ background:radial-gradient(circle at center,
+   rgba(80,0,255,0.35),
+   rgba(0,0,0,0.9)
+ );
+ animation:pulse 4.5s ease-in-out infinite;
+ mix-blend-mode:screen;
+ filter:blur(40px);
+}
+
+/* capa 3: energía fracturada */
+.cursed-fracture{
+ position:absolute;
+ width:300%;
+ height:300%;
+ top:-100%;
+ left:-100%;
+ background:repeating-conic-gradient(
+   rgba(255,0,144,0.05) 0deg 10deg,
+   rgba(0,150,255,0.05) 10deg 20deg
+ );
+ animation:fracture 22s linear infinite;
+ opacity:0.4;
+ filter:blur(120px);
+}
+
+/* Animaciones */
+@keyframes spin{
+ to{ transform:rotate(360deg); }
+}
+
+@keyframes pulse{
+ 0%,100%{ opacity:0.5; transform:scale(1); }
+ 50%{ opacity:1; transform:scale(1.25); }
+}
+
+@keyframes fracture{
+ to{ transform:rotate(-360deg);}
+}
+
+/* -------------------------------------- */
+/*         TARJETA PRINCIPAL              */
+/* -------------------------------------- */
+
+.card{
+ width:95%;
+ max-width:900px;
+ background:rgba(15,23,42,0.88);
+ border-radius:24px;
+ padding:24px 24px 18px;
+ border:1px solid rgba(148,163,184,0.35);
+ backdrop-filter:blur(14px);
+ box-shadow:0 0 50px rgba(0,0,0,0.6);
+}
+
+.header h1{
+ font-size:2rem;
+ text-align:center;
+ margin-bottom:4px;
+ background:linear-gradient(90deg,#f97316,#facc15,#22c55e,#38bdf8);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.subtitle{
+ text-align:center;
+ font-size:0.95rem;
+ color:#9ca3af;
+}
+.subtitle span{
+ color:#38bdf8;
+ font-weight:600;
+}
+
+/* -------------------------------------- */
+/*              PLAYLIST                  */
+/* -------------------------------------- */
+
+.playlist-section{
+ margin-top:20px;
+}
+
+.playlist-section h2{
+ font-size:1.2rem;
+ margin-bottom:4px;
+ color:white;
+}
+
+.hint{
+ font-size:0.85rem;
+ color:#9ca3af;
+ margin-bottom:12px;
+}
+
+.playlist{
+ list-style:none;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ max-height:380px;
+ overflow-y:auto;
+ padding-right:4px;
+}
+
+/* Canciones */
+
+.song{
+ width:100%;
+ border:1px solid rgba(148,163,184,0.5);
+ border-radius:14px;
+ padding:10px 14px;
+ background:rgba(15,23,42,0.92);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ cursor:pointer;
+ transition:0.2s ease;
+}
+
+.song:hover{
+ transform:translateY(-2px);
+ border-color:#38bdf8;
+ background:rgba(15,23,42,0.97);
+}
+
+.song.active{
+ border-color:#22c55e;
+ box-shadow:0 0 8px #22c55e;
+}
+
+.song-main{
+ display:flex;
+ flex-direction:column;
+}
+
+.song-title{
+ font-size:0.98rem;
+ font-weight:600;
+ color:white;
+}
+
+.song-meta{
+ font-size:0.8rem;
+ color:#9ca3af;
+}
+
+.song-tag{
+ font-size:0.75rem;
+ padding:3px 8px;
+ border-radius:999px;
+ border:1px solid #aaa;
+}
+
+.song-tag.op{ border-color:#38bdf8; color:#38bdf8; }
+.song-tag.ed{ border-color:#f97316; color:#f97316; }
+
+.footer{
+ margin-top:14px;
+ text-align:center;
+ font-size:0.8rem;
+ color:#6b7280;
+}
+
+/* Scroll */
+.playlist::-webkit-scrollbar{ width:6px; }
+.playlist::-webkit-scrollbar-thumb{
+ background:rgba(148,163,184,0.7);
+ border-radius:999px;
+}
+</style>
+</head>
+<body>
+
+<!-- FONDO ANIMADO -->
+<div class="cursed-bg">
+ <div class="cursed-ring"></div>
+ <div class="cursed-pulse"></div>
+ <div class="cursed-fracture"></div>
+</div>
+
+<!-- TARJETA -->
+<main class="card">
+ <header class="header">
+   <h1>🎉 Feliz cumpleaños, Ari 🎉</h1>
+   <p class="subtitle">
+     Una playlist especial de <span>Jujutsu Kaisen</span> hecha solo para ti 💙
+   </p>
+ </header>
+
+ <section class="playlist-section">
+   <h2>Playlist de openings & endings</h2>
+   <p class="hint">Haz clic en una canción para abrirla en YouTube.</p>
+
+   <ul id="playlist" class="playlist"></ul>
+ </section>
+
+ <footer class="footer">
+   Hecho con 💖 y energía maldita pura, solo para Ari.
+ </footer>
+</main>
+
+<script>
+// Lista de canciones
+const songs=[
+ {title:"Kaikai Kitan",artist:"Eve",type:"Opening 1",tag:"OP",url:"https://www.youtube.com/watch?v=1tk1pqwrOys&list=RD1tk1pqwrOys&start_radio=1"},
+ {title:"Lost in Paradise",artist:"ALI feat. AKLO",type:"Ending 1",tag:"ED",url:"https://www.youtube.com/watch?v=6riDJMI-Y8U"},
+ {title:"Vivid Vice",artist:"Who-ya Extended",type:"Opening 2",tag:"OP",url:"https://www.youtube.com/watch?v=2Z9hOlrdjYo&list=RD2Z9hOlrdjYo&start_radio=1"},
+ {title:"Give it Back",artist:"Cö shu Nie",type:"Ending 2",tag:"ED",url:"https://www.youtube.com/watch?v=PKJOA0YUjUE&list=RDPKJOA0YUjUE&start_radio=1"},
+ {title:"Ao no Sumika",artist:"Tatsuya Kitani",type:"Opening T2",tag:"OP",url:"https://www.youtube.com/watch?v=9vFQc8MoU9g&list=RD9vFQc8MoU9g&start_radio=1"},
+ {title:"Akari",artist:"Soushi Sakiyama",type:"Ending T2",tag:"ED",url:"https://www.youtube.com/watch?v=TQCTG-Unjfg&list=RDTQCTG-Unjfg&start_radio=1"},
+ {title:"SPECIALZ",artist:"King Gnu",type:"Opening Shibuya",tag:"OP",url:"https://www.youtube.com/watch?v=Es_xmX57HgU&list=RDEs_xmX57HgU&start_radio=1"},
+ {title:"More Than Words",artist:"Hitsujibungaku",type:"Ending Shibuya",tag:"ED",url:"https://www.youtube.com/watch?v=oBptoyR-hS4&list=RDoBptoyR-hS4&start_radio=1"},
+];
+
+function createSongElement(song,index){
+ const li=document.createElement("li");
+ const btn=document.createElement("button");
+ btn.classList.add("song");
+ btn.dataset.index=index;
+
+ const main=document.createElement("div");
+ main.classList.add("song-main");
+
+ const title=document.createElement("span");
+ title.classList.add("song-title");
+ title.textContent=song.title;
+
+ const meta=document.createElement("span");
+ meta.classList.add("song-meta");
+ meta.textContent=`${song.artist} · ${song.type}`;
+
+ main.appendChild(title);
+ main.appendChild(meta);
+
+ const tag=document.createElement("span");
+ tag.classList.add("song-tag");
+ tag.classList.add(song.tag.toLowerCase());
+ tag.textContent=song.tag;
+
+ btn.appendChild(main);
+ btn.appendChild(tag);
+ li.appendChild(btn);
+
+ btn.addEventListener("click",()=>{
+   document.querySelectorAll(".song").forEach(x=>x.classList.remove("active"));
+   btn.classList.add("active");
+   window.open(song.url,"_blank");
+ });
+
+ return li;
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const list=document.getElementById("playlist");
+ songs.forEach((s,i)=>list.appendChild(createSongElement(s,i)));
+});
+</script>
+
+</body>
+</html>
